@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+
+# Virtual environments
+venv/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Azure
+*.log
+
+# VSCode
+.vscode/
+
+# Data files (optional if large)
+data/raw/
+data/processed/
+
+readme_draft.txt
+Supply Chain Disruption Analytics - Project Summary.txt
+
+docs/elt_blueprint.md

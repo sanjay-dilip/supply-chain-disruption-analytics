@@ -1,0 +1,4 @@
+top_k_pct,orders,delay_rate_pct,baseline_delay_rate_pct,lift_vs_baseline,coverage_of_all_delays_pct
+5,2766,100.0,57.27,1.746,8.73
+10,5532,100.0,57.27,1.746,17.46
+20,11064,95.04,57.27,1.659,33.19

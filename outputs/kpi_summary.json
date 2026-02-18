@@ -1,0 +1,17 @@
+{
+    "total_shipments": 180451,
+    "total_late_shipments": 98938,
+    "late_rate": 0.5482818050329452,
+    "avg_scheduled_days": 2.931804201694643,
+    "avg_actual_days": 3.497592144127769,
+    "top_regions_by_late_rate": {
+        "Central Africa": 0.5796064400715564,
+        "South Asia": 0.5624837956961369,
+        "East Africa": 0.5593952483801296
+    },
+    "top_shipping_modes_by_late_rate": {
+        "First Class": 0.9532098543427441,
+        "Second Class": 0.7663285888803659,
+        "Same Day": 0.4573746918652424
+    }
+}

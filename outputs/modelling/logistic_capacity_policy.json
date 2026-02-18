@@ -1,0 +1,30 @@
+{
+  "policy_table": [
+    {
+      "top_k_pct": 5,
+      "orders": 2766,
+      "delay_rate_pct": 100.0,
+      "baseline_delay_rate_pct": 57.27,
+      "lift_vs_baseline": 1.746,
+      "coverage_of_all_delays_pct": 8.73
+    },
+    {
+      "top_k_pct": 10,
+      "orders": 5532,
+      "delay_rate_pct": 100.0,
+      "baseline_delay_rate_pct": 57.27,
+      "lift_vs_baseline": 1.746,
+      "coverage_of_all_delays_pct": 17.46
+    },
+    {
+      "top_k_pct": 20,
+      "orders": 11064,
+      "delay_rate_pct": 95.04,
+      "baseline_delay_rate_pct": 57.27,
+      "lift_vs_baseline": 1.659,
+      "coverage_of_all_delays_pct": 33.19
+    }
+  ],
+  "csv_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\logistic_capacity_policy.csv",
+  "json_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\logistic_capacity_policy.json"
+}

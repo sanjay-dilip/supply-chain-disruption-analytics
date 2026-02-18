@@ -1,0 +1,77 @@
+{
+    "tokenized_access_logs.csv": {
+        "file_check": {
+            "readable": true,
+            "row_count": 469977,
+            "column_count": 8
+        },
+        "is_shipment_table": false,
+        "schema_check": {
+            "required_columns_present": false,
+            "missing_columns": [
+                "Order Id",
+                "order date (DateOrders)",
+                "shipping date (DateOrders)",
+                "Days for shipping (real)",
+                "Days for shipment (scheduled)"
+            ]
+        },
+        "nulls_profile_pct": {},
+        "shipment_check": "not_applicable"
+    },
+    "DataCoSupplyChainDataset.csv": {
+        "file_check": {
+            "readable": true,
+            "row_count": 180519,
+            "column_count": 53
+        },
+        "is_shipment_table": true,
+        "schema_check": {
+            "required_columns_present": true,
+            "missing_columns": []
+        },
+        "nulls_profile_pct": {
+            "Order Id": 0.0,
+            "Order Item Id": 0.0,
+            "order date (DateOrders)": 0.0,
+            "shipping date (DateOrders)": 0.0
+        },
+        "dates_profile": {
+            "order date (DateOrders)": {
+                "parse_success_dates": 100.0,
+                "min_date": "2015-01-01 00:00:00",
+                "max_date": "2018-01-31 23:38:00"
+            },
+            "shipping date (DateOrders)": {
+                "parse_success_dates": 100.0,
+                "min_date": "2015-01-03 00:00:00",
+                "max_date": "2018-02-06 22:14:00"
+            }
+        },
+        "shipping_delay_profile": {
+            "delay_rate_pct": 57.28,
+            "min_delay_days": -2.0,
+            "max_delay_days": 4.0
+        }
+    },
+    "DescriptionDataCoSupplyChain.csv": {
+        "file_check": {
+            "readable": true,
+            "row_count": 52,
+            "column_count": 2
+        },
+        "is_shipment_table": false,
+        "schema_check": {
+            "required_columns_present": false,
+            "missing_columns": [
+                "Order Id",
+                "order date (DateOrders)",
+                "shipping date (DateOrders)",
+                "Days for shipping (real)",
+                "Days for shipment (scheduled)"
+            ]
+        },
+        "nulls_profile_pct": {},
+        "shipment_check": "not_applicable"
+    }
+}

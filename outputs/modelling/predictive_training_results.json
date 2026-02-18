@@ -1,0 +1,891 @@
+{
+  "config": {
+    "data_path": "D:\\Projects\\DataCo Analytics\\data\\processed\\dataco_supply_chain_data.parquet",
+    "output_dir": "D:\\Projects\\DataCo Analytics\\outputs\\modelling",
+    "threshold": 0.5,
+    "split_strategy": "Train: <=2016-12-31, Test: >=2017-01-01",
+    "prediction_moment": "order_time"
+  },
+  "data_shape": {
+    "rows": 180519,
+    "cols": 59
+  },
+  "order_date_range": {
+    "min": "2015-01-01 00:00:00",
+    "max": "2018-01-31 23:38:00"
+  },
+  "label_distribution_pct": {
+    "1": 57.28,
+    "0": 42.72
+  },
+  "split": {
+    "train_rows": 125200,
+    "test_rows": 55319,
+    "train_order_date_min": "2015-01-01 00:00:00",
+    "train_order_date_max": "2016-12-31 23:51:00",
+    "test_order_date_min": "2017-01-01 00:33:00",
+    "test_order_date_max": "2018-01-31 23:38:00"
+  },
+  "features_kept": [
+    "days_for_shipment_schedule",
+    "shipping_mode",
+    "order_region",
+    "market",
+    "order_country",
+    "order_state",
+    "category_name",
+    "department_name",
+    "order_item_quantity",
+    "sales",
+    "order_item_total",
+    "order_item_discount",
+    "order_item_discount_rate",
+    "order_item_product_price",
+    "product_price",
+    "order_profit_per_order",
+    "order_item_profit_ratio",
+    "order_month",
+    "order_dow",
+    "is_weekend",
+    "order_year"
+  ],
+  "feature_groups": {
+    "numeric": [
+      "days_for_shipment_schedule",
+      "order_item_quantity",
+      "sales",
+      "order_item_total",
+      "order_item_discount",
+      "order_item_discount_rate",
+      "order_item_product_price",
+      "product_price",
+      "order_profit_per_order",
+      "order_item_profit_ratio",
+      "order_month",
+      "order_dow",
+      "is_weekend",
+      "order_year"
+    ],
+    "categorical": [
+      "shipping_mode",
+      "order_region",
+      "market",
+      "order_country",
+      "order_state",
+      "category_name",
+      "department_name"
+    ]
+  },
+  "dropped_report": {
+    "leakage": [
+      {
+        "col": "days_for_shipping_real",
+        "reason": "leakage/outcome or future info"
+      },
+      {
+        "col": "delay_days",
+        "reason": "leakage/outcome or future info"
+      },
+      {
+        "col": "delivery_status",
+        "reason": "leakage/outcome or future info"
+      },
+      {
+        "col": "late_delivery_risk",
+        "reason": "leakage/outcome or future info"
+      },
+      {
+        "col": "shipping_date",
+        "reason": "leakage/outcome or future info"
+      }
+    ],
+    "pii": [
+      {
+        "col": "customer_email",
+        "reason": "PII"
+      },
+      {
+        "col": "customer_fname",
+        "reason": "PII"
+      },
+      {
+        "col": "customer_lname",
+        "reason": "PII"
+      },
+      {
+        "col": "customer_password",
+        "reason": "PII"
+      },
+      {
+        "col": "customer_street",
+        "reason": "PII"
+      },
+      {
+        "col": "customer_zipcode",
+        "reason": "PII"
+      }
+    ],
+    "high_card_text": [
+      {
+        "col": "order_city",
+        "reason": "high-cardinality/text baseline exclusion"
+      },
+      {
+        "col": "customer_city",
+        "reason": "high-cardinality/text baseline exclusion"
+      },
+      {
+        "col": "product_name",
+        "reason": "high-cardinality/text baseline exclusion"
+      },
+      {
+        "col": "product_description",
+        "reason": "high-cardinality/text baseline exclusion"
+      },
+      {
+        "col": "product_image",
+        "reason": "high-cardinality/text baseline exclusion"
+      }
+    ],
+    "id_like": [
+      {
+        "col": "order_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "order_item_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "order_customer_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "customer_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "product_card_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "product_category_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "order_item_cardprod_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "category_id",
+        "reason": "identifier-like key (overfit risk)"
+      },
+      {
+        "col": "department_id",
+        "reason": "identifier-like key (overfit risk)"
+      }
+    ],
+    "other_not_used": [
+      {
+        "col": "benefit_per_order",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "customer_country",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "customer_segment",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "customer_state",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "latitude",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "longitude",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "order_status",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "order_zip_code",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "product_status",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "sales_per_customer",
+        "reason": "not used in baseline"
+      },
+      {
+        "col": "type",
+        "reason": "not used in baseline"
+      }
+    ]
+  },
+  "walk_forward_topk_selection": {
+    "chosen_k": 0.2,
+    "summary_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\threshold_selection_summary.csv"
+  },
+  "logistic": {
+    "roc_auc": 0.7445203392300273,
+    "precision": 0.8614487597588695,
+    "recall": 0.5502809166088,
+    "confusion_matrix": [
+      [
+        20833,
+        2804
+      ],
+      [
+        14248,
+        17434
+      ]
+    ],
+    "threshold": 0.5
+  },
+  "chosen_topk_policy_logistic_test_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\chosen_topk_policy_logistic_test.csv",
+  "chosen_topk_policy_logistic_test": [
+    {
+      "top_k_pct": 20,
+      "orders": 11064,
+      "delay_rate_pct": 95.04,
+      "baseline_delay_rate_pct": 57.27,
+      "lift_vs_baseline": 1.659,
+      "coverage_of_all_delays_pct": 33.19
+    }
+  ],
+  "logistic_coefficients_top_positive": [
+    {
+      "feature": "cat__shipping_mode_First Class",
+      "coef": 5.724052880360424,
+      "odds_ratio": 306.14317367702785
+    },
+    {
+      "feature": "cat__order_country_Rep\u00fablica Democr\u00e1tica del Congo",
+      "coef": 0.603364685926474,
+      "odds_ratio": 1.8282599836572508
+    },
+    {
+      "feature": "cat__order_country_Turqu\u00eda",
+      "coef": 0.4701475165853221,
+      "odds_ratio": 1.600230236306986
+    },
+    {
+      "feature": "cat__order_country_Venezuela",
+      "coef": 0.45591364243635935,
+      "odds_ratio": 1.5776140999736394
+    },
+    {
+      "feature": "cat__order_region_Southern Africa",
+      "coef": 0.37595390562311654,
+      "odds_ratio": 1.456380001295218
+    },
+    {
+      "feature": "cat__order_country_Espa\u00f1a",
+      "coef": 0.3732580383783959,
+      "odds_ratio": 1.4524590816679281
+    },
+    {
+      "feature": "cat__market_Africa",
+      "coef": 0.31042405712752486,
+      "odds_ratio": 1.3640034068755857
+    },
+    {
+      "feature": "cat__order_region_East Africa",
+      "coef": 0.29300459777067706,
+      "odds_ratio": 1.3404489534944057
+    },
+    {
+      "feature": "cat__order_region_Southeast Asia",
+      "coef": 0.27738343936682325,
+      "odds_ratio": 1.3196722883411103
+    },
+    {
+      "feature": "cat__order_region_South Asia",
+      "coef": 0.2639685768515985,
+      "odds_ratio": 1.3020872799762073
+    },
+    {
+      "feature": "cat__order_country_Rep\u00fablica Dominicana",
+      "coef": 0.23801030049049093,
+      "odds_ratio": 1.2687222612191926
+    },
+    {
+      "feature": "cat__market_Europe",
+      "coef": 0.21905040143660448,
+      "odds_ratio": 1.2448940195533584
+    },
+    {
+      "feature": "cat__order_region_Northern Europe",
+      "coef": 0.21742099791347888,
+      "odds_ratio": 1.2428672365241027
+    },
+    {
+      "feature": "cat__order_country_Egipto",
+      "coef": 0.20148746967696585,
+      "odds_ratio": 1.2232209096136415
+    },
+    {
+      "feature": "cat__order_country_Irak",
+      "coef": 0.17394565145287189,
+      "odds_ratio": 1.1899908897868987
+    }
+  ],
+  "logistic_coefficients_top_negative": [
+    {
+      "feature": "cat__shipping_mode_Same Day",
+      "coef": -3.5094356622849947,
+      "odds_ratio": 0.029913791154941697
+    },
+    {
+      "feature": "cat__shipping_mode_Standard Class",
+      "coef": -0.9713944826705407,
+      "odds_ratio": 0.37855478178381247
+    },
+    {
+      "feature": "num__days_for_shipment_schedule",
+      "coef": -0.9542533437484041,
+      "odds_ratio": 0.3850995742386315
+    },
+    {
+      "feature": "cat__order_country_Ucrania",
+      "coef": -0.5385292158313018,
+      "odds_ratio": 0.5836059798893231
+    },
+    {
+      "feature": "cat__shipping_mode_Second Class",
+      "coef": -0.5281015756104764,
+      "odds_ratio": 0.5897234530507248
+    },
+    {
+      "feature": "cat__order_country_SudAfrica",
+      "coef": -0.4534792795632214,
+      "odds_ratio": 0.635413519920391
+    },
+    {
+      "feature": "cat__order_country_Rusia",
+      "coef": -0.4032744028572771,
+      "odds_ratio": 0.6681287377325759
+    },
+    {
+      "feature": "cat__order_country_Polonia",
+      "coef": -0.38784310775401887,
+      "odds_ratio": 0.6785187892503967
+    },
+    {
+      "feature": "cat__order_region_West Asia",
+      "coef": -0.3667186927727554,
+      "odds_ratio": 0.6930045648195329
+    },
+    {
+      "feature": "cat__order_country_Austria",
+      "coef": -0.3602777366604551,
+      "odds_ratio": 0.6974825826842156
+    },
+    {
+      "feature": "cat__order_country_Colombia",
+      "coef": -0.3404101961893336,
+      "odds_ratio": 0.7114784171619073
+    },
+    {
+      "feature": "cat__order_region_West Africa",
+      "coef": -0.3251176309819543,
+      "odds_ratio": 0.7224423670386012
+    },
+    {
+      "feature": "cat__order_country_Reino Unido",
+      "coef": -0.30688566109225623,
+      "odds_ratio": 0.7357347192023475
+    },
+    {
+      "feature": "cat__order_country_Pa\u00edses Bajos",
+      "coef": -0.30093844124947217,
+      "odds_ratio": 0.740123332411975
+    },
+    {
+      "feature": "cat__order_country_Indonesia",
+      "coef": -0.2255067504877237,
+      "odds_ratio": 0.7981116727866571
+    }
+  ],
+  "logistic_coef_min_count_filter": 500,
+  "logistic_ranking_diagnostics": {
+    "lift_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\lift_table_logistic.csv",
+    "topk_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\topk_summary_logistic.csv",
+    "lift_table": [
+      {
+        "bin": 1,
+        "orders": 5532,
+        "delayed": 5532,
+        "delay_rate_pct": 100.0,
+        "avg_score": 0.9997,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "cum_orders": 5532,
+        "cum_delayed": 5532,
+        "cum_delay_rate_pct": 100.0
+      },
+      {
+        "bin": 2,
+        "orders": 5532,
+        "delayed": 4983,
+        "delay_rate_pct": 90.08,
+        "avg_score": 0.9103,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.573,
+        "cum_orders": 11064,
+        "cum_delayed": 10515,
+        "cum_delay_rate_pct": 95.04
+      },
+      {
+        "bin": 3,
+        "orders": 5532,
+        "delayed": 4333,
+        "delay_rate_pct": 78.33,
+        "avg_score": 0.7518,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.368,
+        "cum_orders": 16596,
+        "cum_delayed": 14848,
+        "cum_delay_rate_pct": 89.47
+      },
+      {
+        "bin": 4,
+        "orders": 5532,
+        "delayed": 3442,
+        "delay_rate_pct": 62.22,
+        "avg_score": 0.5815,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.086,
+        "cum_orders": 22128,
+        "cum_delayed": 18290,
+        "cum_delay_rate_pct": 82.66
+      },
+      {
+        "bin": 5,
+        "orders": 5532,
+        "delayed": 2396,
+        "delay_rate_pct": 43.31,
+        "avg_score": 0.3911,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.756,
+        "cum_orders": 27660,
+        "cum_delayed": 20686,
+        "cum_delay_rate_pct": 74.79
+      },
+      {
+        "bin": 6,
+        "orders": 5531,
+        "delayed": 2285,
+        "delay_rate_pct": 41.31,
+        "avg_score": 0.3526,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.721,
+        "cum_orders": 33191,
+        "cum_delayed": 22971,
+        "cum_delay_rate_pct": 69.21
+      },
+      {
+        "bin": 7,
+        "orders": 5532,
+        "delayed": 2281,
+        "delay_rate_pct": 41.23,
+        "avg_score": 0.3337,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.72,
+        "cum_orders": 38723,
+        "cum_delayed": 25252,
+        "cum_delay_rate_pct": 65.21
+      },
+      {
+        "bin": 8,
+        "orders": 5532,
+        "delayed": 2246,
+        "delay_rate_pct": 40.6,
+        "avg_score": 0.3158,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.709,
+        "cum_orders": 44255,
+        "cum_delayed": 27498,
+        "cum_delay_rate_pct": 62.14
+      },
+      {
+        "bin": 9,
+        "orders": 5532,
+        "delayed": 2206,
+        "delay_rate_pct": 39.88,
+        "avg_score": 0.2894,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.696,
+        "cum_orders": 49787,
+        "cum_delayed": 29704,
+        "cum_delay_rate_pct": 59.66
+      },
+      {
+        "bin": 10,
+        "orders": 5532,
+        "delayed": 1978,
+        "delay_rate_pct": 35.76,
+        "avg_score": 0.2277,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.624,
+        "cum_orders": 55319,
+        "cum_delayed": 31682,
+        "cum_delay_rate_pct": 57.27
+      }
+    ],
+    "topk_summary": [
+      {
+        "top_k_pct": 5,
+        "orders": 2766,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 8.73
+      },
+      {
+        "top_k_pct": 10,
+        "orders": 5532,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 17.46
+      },
+      {
+        "top_k_pct": 20,
+        "orders": 11064,
+        "delay_rate_pct": 95.04,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.659,
+        "coverage_of_all_delays_pct": 33.19
+      }
+    ]
+  },
+  "capacity_policy_logistic": {
+    "policy_table": [
+      {
+        "top_k_pct": 5,
+        "orders": 2766,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 8.73
+      },
+      {
+        "top_k_pct": 10,
+        "orders": 5532,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 17.46
+      },
+      {
+        "top_k_pct": 20,
+        "orders": 11064,
+        "delay_rate_pct": 95.04,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.659,
+        "coverage_of_all_delays_pct": 33.19
+      }
+    ],
+    "csv_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\logistic_capacity_policy.csv",
+    "json_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\logistic_capacity_policy.json"
+  },
+  "random_forest": {
+    "roc_auc": 0.7429543724824332,
+    "precision": 0.8808327722823553,
+    "recall": 0.5368347957830945,
+    "confusion_matrix": [
+      [
+        21336,
+        2301
+      ],
+      [
+        14674,
+        17008
+      ]
+    ],
+    "threshold": 0.5
+  },
+  "rf_feature_importance_top20": [
+    {
+      "feature": "num__days_for_shipment_schedule",
+      "importance": 0.3285648320001718
+    },
+    {
+      "feature": "cat__shipping_mode_First Class",
+      "importance": 0.2366373665485094
+    },
+    {
+      "feature": "cat__shipping_mode_Standard Class",
+      "importance": 0.2310092616140948
+    },
+    {
+      "feature": "cat__shipping_mode_Second Class",
+      "importance": 0.09733324833096209
+    },
+    {
+      "feature": "cat__shipping_mode_Same Day",
+      "importance": 0.046475657860005744
+    },
+    {
+      "feature": "num__order_profit_per_order",
+      "importance": 0.0050189427261258576
+    },
+    {
+      "feature": "num__order_item_total",
+      "importance": 0.004073829532056534
+    },
+    {
+      "feature": "num__order_item_profit_ratio",
+      "importance": 0.003996142915382016
+    },
+    {
+      "feature": "num__order_item_discount",
+      "importance": 0.003910852321311194
+    },
+    {
+      "feature": "num__order_dow",
+      "importance": 0.003428958937263109
+    },
+    {
+      "feature": "num__order_month",
+      "importance": 0.0030647103045696187
+    },
+    {
+      "feature": "num__order_item_discount_rate",
+      "importance": 0.002956452140548764
+    },
+    {
+      "feature": "num__sales",
+      "importance": 0.0025523318825547156
+    },
+    {
+      "feature": "num__order_item_product_price",
+      "importance": 0.0017235010748156382
+    },
+    {
+      "feature": "num__product_price",
+      "importance": 0.0015204466109621387
+    },
+    {
+      "feature": "num__order_item_quantity",
+      "importance": 0.0012068874381618324
+    },
+    {
+      "feature": "cat__order_country_Suecia",
+      "importance": 0.0007833985766155808
+    },
+    {
+      "feature": "num__is_weekend",
+      "importance": 0.0007168295110570969
+    },
+    {
+      "feature": "cat__order_country_Cuba",
+      "importance": 0.0005941954928475259
+    },
+    {
+      "feature": "cat__order_country_Rep\u00fablica Democr\u00e1tica del Congo",
+      "importance": 0.0005641392174409851
+    }
+  ],
+  "random_forest_ranking_diagnostics": {
+    "lift_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\lift_table_random_forest.csv",
+    "topk_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\topk_summary_random_forest.csv",
+    "lift_table": [
+      {
+        "bin": 1,
+        "orders": 5532,
+        "delayed": 5532,
+        "delay_rate_pct": 100.0,
+        "avg_score": 0.9438,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "cum_orders": 5532,
+        "cum_delayed": 5532,
+        "cum_delay_rate_pct": 100.0
+      },
+      {
+        "bin": 2,
+        "orders": 5532,
+        "delayed": 4940,
+        "delay_rate_pct": 89.3,
+        "avg_score": 0.8385,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.559,
+        "cum_orders": 11064,
+        "cum_delayed": 10472,
+        "cum_delay_rate_pct": 94.65
+      },
+      {
+        "bin": 3,
+        "orders": 5532,
+        "delayed": 4417,
+        "delay_rate_pct": 79.84,
+        "avg_score": 0.7233,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.394,
+        "cum_orders": 16596,
+        "cum_delayed": 14889,
+        "cum_delay_rate_pct": 89.71
+      },
+      {
+        "bin": 4,
+        "orders": 5532,
+        "delayed": 3570,
+        "delay_rate_pct": 64.53,
+        "avg_score": 0.5605,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.127,
+        "cum_orders": 22128,
+        "cum_delayed": 18459,
+        "cum_delay_rate_pct": 83.42
+      },
+      {
+        "bin": 5,
+        "orders": 5532,
+        "delayed": 2292,
+        "delay_rate_pct": 41.43,
+        "avg_score": 0.3649,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.723,
+        "cum_orders": 27660,
+        "cum_delayed": 20751,
+        "cum_delay_rate_pct": 75.02
+      },
+      {
+        "bin": 6,
+        "orders": 5531,
+        "delayed": 2187,
+        "delay_rate_pct": 39.54,
+        "avg_score": 0.3523,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.69,
+        "cum_orders": 33191,
+        "cum_delayed": 22938,
+        "cum_delay_rate_pct": 69.11
+      },
+      {
+        "bin": 7,
+        "orders": 5532,
+        "delayed": 2193,
+        "delay_rate_pct": 39.64,
+        "avg_score": 0.3482,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.692,
+        "cum_orders": 38723,
+        "cum_delayed": 25131,
+        "cum_delay_rate_pct": 64.9
+      },
+      {
+        "bin": 8,
+        "orders": 5532,
+        "delayed": 2249,
+        "delay_rate_pct": 40.65,
+        "avg_score": 0.3454,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.71,
+        "cum_orders": 44255,
+        "cum_delayed": 27380,
+        "cum_delay_rate_pct": 61.87
+      },
+      {
+        "bin": 9,
+        "orders": 5532,
+        "delayed": 2195,
+        "delay_rate_pct": 39.68,
+        "avg_score": 0.3426,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.693,
+        "cum_orders": 49787,
+        "cum_delayed": 29575,
+        "cum_delay_rate_pct": 59.4
+      },
+      {
+        "bin": 10,
+        "orders": 5532,
+        "delayed": 2107,
+        "delay_rate_pct": 38.09,
+        "avg_score": 0.3327,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 0.665,
+        "cum_orders": 55319,
+        "cum_delayed": 31682,
+        "cum_delay_rate_pct": 57.27
+      }
+    ],
+    "topk_summary": [
+      {
+        "top_k_pct": 5,
+        "orders": 2766,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 8.73
+      },
+      {
+        "top_k_pct": 10,
+        "orders": 5532,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 17.46
+      },
+      {
+        "top_k_pct": 20,
+        "orders": 11064,
+        "delay_rate_pct": 94.65,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.653,
+        "coverage_of_all_delays_pct": 33.05
+      }
+    ]
+  },
+  "capacity_policy_random_forest": {
+    "policy_table": [
+      {
+        "top_k_pct": 5,
+        "orders": 2766,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 8.73
+      },
+      {
+        "top_k_pct": 10,
+        "orders": 5532,
+        "delay_rate_pct": 100.0,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.746,
+        "coverage_of_all_delays_pct": 17.46
+      },
+      {
+        "top_k_pct": 20,
+        "orders": 11064,
+        "delay_rate_pct": 94.65,
+        "baseline_delay_rate_pct": 57.27,
+        "lift_vs_baseline": 1.653,
+        "coverage_of_all_delays_pct": 33.05
+      }
+    ],
+    "csv_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\random_forest_capacity_policy.csv",
+    "json_path": "D:\\Projects\\DataCo Analytics\\outputs\\modelling\\random_forest_capacity_policy.json"
+  },
+  "no_leakage_checklist": [
+    "Label built from days_for_shipping_real and days_for_shipment_schedule only",
+    "days_for_shipping_real and delay_days excluded from model features",
+    "delivery_status and late_delivery_risk excluded (outcome encoding)",
+    "shipping_date excluded (future info)",
+    "time split by order_date, no shuffle",
+    "preprocessing fit only on train via sklearn Pipeline"
+  ]
+}
