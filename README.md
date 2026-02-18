@@ -5,6 +5,9 @@ End-to-End Azure Data Engineering, BI, and Predictive Modeling
 - It integrates cloud-native ELT pipelines, disciplined BI modeling, statistical validation, and time-aware machine learning.
 - Model outputs are translated into capacity-based prioritization policies to support proactive decision-making.
 
+## Downloads
+- Power BI dashboard (.pbix): [**Download by clicking on this**](https://github.com/sanjay-dilip/supply-chain-disruption-analytics/releases/tag/pbix-v1.0.0)
+
 ## Overview
 
 This project builds a layered supply chain analytics system using Azure, Python, and Power BI. It begins with structured monitoring of shipment delays, validates operational patterns using statistical methods, and evolves into a predictive risk-scoring framework designed to prioritize intervention capacity.
@@ -29,7 +32,7 @@ The predictive layer is framed as a ranking tool to help prioritize intervention
 
 ## Architecture
 
-The system follows a clean, layered lake pattern:
+The [system](https://github.com/sanjay-dilip/supply-chain-disruption-analytics/blob/main/docs/architecture_diagram.png) follows a clean, layered lake pattern:
 
 Raw CSV
 → Azure Blob Storage (raw layer)
@@ -44,6 +47,25 @@ Raw CSV
 - Transformation in Azure Data Factory to demonstrate cloud-native ELT.
 - Separation of compute and reporting to avoid coupling analytics with visualization.
 
+## How to run
+
+1) Local Setup
+```pip install -r requirements.txt```
+2) Data validation (pre-ingestion)
+```python src/sanity_checks/run_all_checks.py```
+3) Statistical Validation
+```python src/actionable_insights/all_insights.py```
+4) Predictive Modelling
+``` 
+cd src
+python -m modelling.run_training
+```
+- All Statistical Validation and Predictive Modelling outputs are stored in `outputs`
+
+## Cost controls
+- Azure Data Factory trigger is currently paused to conserve credits.
+- **To resume**: enable the trigger (or run pipeline manually), then refresh the Power BI dataset.
+
 ## Data Validation & Governance
 
 Before cloud ingestion, automated Python scripts validated:
@@ -51,21 +73,48 @@ Before cloud ingestion, automated Python scripts validated:
 - Schema integrity
 - Row/column counts
 - Null distributions
-= Date parsing consistency
+- Date parsing consistency
 
 Quality reports are generated in structured formats.
 
 **Design choice**: Validation occurs before Azure ingestion to prevent propagating data issues into cloud pipelines and to mirror enterprise governance practices.
 
+## Azure Data Engineering Layer
+
+The cloud layer implements a structured ELT pipeline using Azure services to separate ingestion, transformation, and analytics consumption.
+
+Raw CSV data was uploaded to Azure Blob Storage as a landing layer to preserve lineage and maintain source fidelity. No transformations were applied at this stage.
+
+Azure Data Factory was used to orchestrate transformations, including:
+
+- Column standardization
+- Data type enforcement
+- Feature preparation
+- Consistent label construction
+- Export to columnar Parquet format
+
+![A data flow was created to perform the operations on the CSV data and convert it into Parquet](docs/Azure%20Data%20Flow.png)
+
+The curated Parquet dataset serves as the analytics-ready source of truth used by Power BI, statistical validation scripts, and predictive modeling.
+
+Parquet was selected for:
+
+- Columnar compression
+- Faster analytical reads
+- Schema consistency
+- Production-aligned storage design
+- This separation mirrors enterprise lakehouse design principles and ensures reproducibility between BI and ML layers.
+
 ## Power BI Monitoring Layer
 
 A structured Power BI report was built on the curated dataset.
+- Power BI dashboard download: [Release pbix-v1.0.0](https://github.com/sanjay-dilip/supply-chain-disruption-analytics/releases/tag/pbix-v1.0.0)
 
 ### Report Pages
 
-- Executive overview (KPIs and trends)
-- Delay drivers (shipping mode, region, category)
-- Drill-through shipment inspection
+- ![Executive overview (KPIs and trends)](dashboards/Overview.png)
+- ![Delay drivers (shipping mode, region, category)](dashboards/Delay%20Drivers.png)
+- ![Order Details](dashboards/Order%20Details.png)
 
 ### Modeling Safeguards
 
@@ -225,8 +274,8 @@ All modeling code is modularized under `src/modelling/`.
 Outputs include:
 - Model metrics (JSON)
 - Lift tables
-= Top-K summaries
-= Capacity policy outputs
+- Top-K summaries
+- Capacity policy outputs
 
 The repository is structured for repeatable execution from raw ingestion to predictive artifacts.
 
