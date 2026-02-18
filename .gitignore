@@ -26,6 +26,14 @@ Thumbs.db
 data/raw/
 data/processed/
 
+# Power BI
+*.pbix
+*.pbit
+
+# Power BI caches
+**/*.pbi/
+**/*.pbix.tmp
+
 readme_draft.txt
 Supply Chain Disruption Analytics - Project Summary.txt
 
